@@ -47,3 +47,23 @@ const repoRoot = ROOT;
     fail(`multi-link normalization failed: "${result}"`);
   }
 }
+
+// Two levels of parentheses — the single-level pattern did not match, so the
+// link was returned unchanged instead of being made relative to the tracker.
+{
+  const input = '[42](reports/042-acme-(senior-(eu))-2026-08-31.md)';
+  const want = '[42](../reports/042-acme-(senior-(eu))-2026-08-31.md)';
+  const result = normalizeReportLink(input, trackerDir, repoRoot);
+  if (result === want) pass('filename with two levels of parens normalizes');
+  else fail(`two nested levels left unnormalized: "${result}"`);
+}
+
+// An unclosed "](" earlier in the cell must not stop a later valid link from
+// being normalized — the contract is to rewrite every report link.
+{
+  const input = '[note](unfinished [42](reports/042-acme-2026-08-31.md)';
+  const want = '[note](unfinished [42](../reports/042-acme-2026-08-31.md)';
+  const result = normalizeReportLink(input, trackerDir, repoRoot);
+  if (result === want) pass('a later report link still normalizes after an unclosed one');
+  else fail(`unclosed link blocked a later one: "${result}"`);
+}
