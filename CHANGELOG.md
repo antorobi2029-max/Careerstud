@@ -1,5 +1,71 @@
 # Changelog
 
+## [1.42.0](https://github.com/career-ops-hq/career-ops/compare/career-ops-v1.41.0...career-ops-v1.42.0) (2026-12-02)
+
+
+### Features
+
+* **archive-posting:** refuse a saved posting PDF that lost the posting text ([#8202](https://github.com/career-ops-hq/career-ops/issues/8202)) ([df20c00](https://github.com/career-ops-hq/career-ops/commit/df20c00d73debc296403cdecb4f2e42f0ed4870a))
+* **attach-pdf:** attach a CV made outside career-ops to its tracker row ([#8066](https://github.com/career-ops-hq/career-ops/issues/8066)) ([8f2ee19](https://github.com/career-ops-hq/career-ops/commit/8f2ee198bd183eef4c8fc8ff674eb96f41c451ba))
+* **browser:** place headed windows with CAREER_OPS_BROWSER_WINDOW_POSITION ([#8248](https://github.com/career-ops-hq/career-ops/issues/8248)) ([33a745f](https://github.com/career-ops-hq/career-ops/commit/33a745f332bb43df6ca98fa399721555c95f3eaa))
+* **discard-reasons:** add posting_closed ([#8267](https://github.com/career-ops-hq/career-ops/issues/8267)) ([69e16e1](https://github.com/career-ops-hq/career-ops/commit/69e16e16ad06862519e19a73dc8d37e19dd77a66))
+* **employers:** 53 more Workday career sites, each checked live ([#8203](https://github.com/career-ops-hq/career-ops/issues/8203)) ([40835dc](https://github.com/career-ops-hq/career-ops/commit/40835dc75ae4bbef841b67ca5a693c6446a11954))
+* **generate-pdf:** measure and report the page fill of a one-page CV ([#8078](https://github.com/career-ops-hq/career-ops/issues/8078)) ([fd232bf](https://github.com/career-ops-hq/career-ops/commit/fd232bffc307360792310def846ba6729b2950ea))
+* **google:** opt-in read of the public jobs/feed.xml ([#8184](https://github.com/career-ops-hq/career-ops/issues/8184)) ([f2d2f24](https://github.com/career-ops-hq/career-ops/commit/f2d2f241eff446970df89d591e4065ff2373b262))
+* **plan-ics:** write the interview/plan time blocks as an .ics calendar file ([#8076](https://github.com/career-ops-hq/career-ops/issues/8076)) ([d94888a](https://github.com/career-ops-hq/career-ops/commit/d94888af7ae23666ad424dab7c5041eeb5ecf747))
+* **plugins:** register career-ops-plugin-recruiter-signal ([#8043](https://github.com/career-ops-hq/career-ops/issues/8043)) ([#8044](https://github.com/career-ops-hq/career-ops/issues/8044)) ([602f64b](https://github.com/career-ops-hq/career-ops/commit/602f64b559fa28f1cbb59c94747f9171aacbdb66))
+* **providers:** add epam provider for EPAM's own careers site ([#8198](https://github.com/career-ops-hq/career-ops/issues/8198)) ([a66ae53](https://github.com/career-ops-hq/career-ops/commit/a66ae531ff638308db82eed85b6fcf26f45f4b67))
+* **scanner:** user-configurable staffing-agency list ([#8219](https://github.com/career-ops-hq/career-ops/issues/8219)) ([c6a6598](https://github.com/career-ops-hq/career-ops/commit/c6a659813da0e2300c6eb2aa63bdabfd74fe012e))
+* **templates:** add the templates-registry shape gate, mirroring plugins-registry ([#5948](https://github.com/career-ops-hq/career-ops/issues/5948)) ([a8313c6](https://github.com/career-ops-hq/career-ops/commit/a8313c693bb9bbfe4fadd5dda5f7578b38a299f6))
+* **verify-cv-facts:** hidden and ask-first cv.md entries, enforced by the fact gate ([#8071](https://github.com/career-ops-hq/career-ops/issues/8071)) ([305f720](https://github.com/career-ops-hq/career-ops/commit/305f7208b7cca4beec5aca2104075acadf1e75a8))
+
+
+### Bug Fixes
+
+* **add-entry:** keep CRLF in a CRLF cv.md and article-digest.md ([#8292](https://github.com/career-ops-hq/career-ops/issues/8292)) ([cac2d3b](https://github.com/career-ops-hq/career-ops/commit/cac2d3ba3529629a1c7c206bf99e962a827ba777))
+* **agentic-jobs:** retire the provider, the site has no deployment ([#8213](https://github.com/career-ops-hq/career-ops/issues/8213)) ([d5fc67e](https://github.com/career-ops-hq/career-ops/commit/d5fc67e7834ef1f69626d5325139b37d9f781e02)), closes [#7887](https://github.com/career-ops-hq/career-ops/issues/7887)
+* **archive-posting:** archive a single URL given no --role ([#8285](https://github.com/career-ops-hq/career-ops/issues/8285)) ([a41e092](https://github.com/career-ops-hq/career-ops/commit/a41e092660126f035bea70a607bf40c103bf095d))
+* **attach-pdf:** refuse a directory and an empty --date= instead of crashing or guessing ([#8214](https://github.com/career-ops-hq/career-ops/issues/8214)) ([bf5bdf0](https://github.com/career-ops-hq/career-ops/commit/bf5bdf009ec1151cd913d7a78a04c219182f30e5))
+* **batch:** queue a job only from an employer or ATS URL, and list more job boards ([#8147](https://github.com/career-ops-hq/career-ops/issues/8147)) ([0a1641e](https://github.com/career-ops-hq/career-ops/commit/0a1641e2bdf3fd4c627aeb1a95bc79af25cae444))
+* **calibrate:** read --min-band-n in both spellings and as a whole number ([#8261](https://github.com/career-ops-hq/career-ops/issues/8261)) ([a3b3852](https://github.com/career-ops-hq/career-ops/commit/a3b3852b73946bfc6188ca0bdf426d189f78c6f2))
+* **ci:** have the rewrite-blocker upgrade leg change hm-audit.md itself ([#8220](https://github.com/career-ops-hq/career-ops/issues/8220)) ([15d82cb](https://github.com/career-ops-hq/career-ops/commit/15d82cbd1a72e1f067af3d0ffce49fb5826844be))
+* **closing-soon:** read a date after a two-word lead-in like 'is on' ([#8188](https://github.com/career-ops-hq/career-ops/issues/8188)) ([b657022](https://github.com/career-ops-hq/career-ops/commit/b6570221cec1befb2bf249855496a0ed2b6e0053))
+* **cv:** handle escaped backslashes before Pandoc hard breaks ([#8246](https://github.com/career-ops-hq/career-ops/issues/8246)) ([0425d97](https://github.com/career-ops-hq/career-ops/commit/0425d972a84e462aa4ed5b5d491804f2c9a46919))
+* **dedup-tracker:** compare merged notes as whole entries, not substrings ([#8206](https://github.com/career-ops-hq/career-ops/issues/8206)) ([4e34cf1](https://github.com/career-ops-hq/career-ops/commit/4e34cf17b4f8f3e13b826b223f0480ed75ab3c4c))
+* **doctor:** read an OpenCode config saved with a byte order mark ([#8223](https://github.com/career-ops-hq/career-ops/issues/8223)) ([84e7b0b](https://github.com/career-ops-hq/career-ops/commit/84e7b0be50ca227027923ece7fe4a5dce3aee4d1))
+* **egress-proxy:** keep a % that is not an escape in the upstream proxy credentials ([#8245](https://github.com/career-ops-hq/career-ops/issues/8245)) ([4e6cb1b](https://github.com/career-ops-hq/career-ops/commit/4e6cb1b8ebb2a050ec549f8e5760ea95afe18b2c))
+* **eval-golden:** read --model, --golden and --fixtures in both spellings ([#8263](https://github.com/career-ops-hq/career-ops/issues/8263)) ([87718af](https://github.com/career-ops-hq/career-ops/commit/87718af8f14d602ab5c24ec376c2d81a2333e9b8))
+* **extract-latex-content:** refuse an empty --out ([#8262](https://github.com/career-ops-hq/career-ops/issues/8262)) ([436376b](https://github.com/career-ops-hq/career-ops/commit/436376bd274879817597992e3f60dc315e476e3f))
+* **fix-slugs:** keep CRLF portals.yml valid when applying slug fixes ([#8278](https://github.com/career-ops-hq/career-ops/issues/8278)) ([ecd7241](https://github.com/career-ops-hq/career-ops/commit/ecd7241fbce253de60c34b10f1e00b0ce9e1c792))
+* **followup-cadence:** mark a due follow-up urgent when a person can be written to ([#6201](https://github.com/career-ops-hq/career-ops/issues/6201)) ([d377c0d](https://github.com/career-ops-hq/career-ops/commit/d377c0d11e571dfa293e4e10efcc628df2358cc7))
+* **gmail:** decode a quoted-printable part only while it is still encoded ([#8230](https://github.com/career-ops-hq/career-ops/issues/8230)) ([10ce091](https://github.com/career-ops-hq/career-ops/commit/10ce0910457195a006a17503c6d05550cb9be5d6))
+* **i18n:** add GitHub evidence freshness and the dealbreaker gate to localized evaluation modes ([#8186](https://github.com/career-ops-hq/career-ops/issues/8186)) ([6ac67d7](https://github.com/career-ops-hq/career-ops/commit/6ac67d7249d4f60240fa3b889cf49ab378f7c589))
+* **ics-interview:** reject a DURATION with no length ([#8226](https://github.com/career-ops-hq/career-ops/issues/8226)) ([1a9866c](https://github.com/career-ops-hq/career-ops/commit/1a9866c408dd4b7c9cd8bf28c14af18578f7bb88))
+* **jd-skill-gap:** don't read a bullet's sentence opener as a skill ([#8218](https://github.com/career-ops-hq/career-ops/issues/8218)) ([3f1ab9a](https://github.com/career-ops-hq/career-ops/commit/3f1ab9a024e553688fa3e7eb50d7ed12026be0b5))
+* **jd-years:** read "3-to-5" and "3~5" years as a range, not as a 5+ bar ([#8225](https://github.com/career-ops-hq/career-ops/issues/8225)) ([21dbad9](https://github.com/career-ops-hq/career-ops/commit/21dbad998f4de6e4871b43bf27af81634f43c83c))
+* **joinup:** read the /jobs page, /browse/jobs now answers 404 ([#8273](https://github.com/career-ops-hq/career-ops/issues/8273)) ([b67f67f](https://github.com/career-ops-hq/career-ops/commit/b67f67faed59ecb20e5d1fe72106d83bf89587b8))
+* **landingjobs:** read every page of the feed, not just the first 50 ([#8221](https://github.com/career-ops-hq/career-ops/issues/8221)) ([d85f90e](https://github.com/career-ops-hq/career-ops/commit/d85f90e0eaac0a9ea0c5b7089ff4f0d6d1faf357))
+* **latex:** skip commented document start markers ([#8247](https://github.com/career-ops-hq/career-ops/issues/8247)) ([31204ce](https://github.com/career-ops-hq/career-ops/commit/31204ce54708ad0f87fbe9551225d0666530b3ca))
+* **latex:** stop extracting CV slots after the document ends ([#8279](https://github.com/career-ops-hq/career-ops/issues/8279)) ([fdb3649](https://github.com/career-ops-hq/career-ops/commit/fdb3649cb59ca4ac5ea406fb47f2cd4bc3591cf3))
+* **liveness:** read "no longer" as closed only in closure wording ([#8252](https://github.com/career-ops-hq/career-ops/issues/8252)) ([dabe144](https://github.com/career-ops-hq/career-ops/commit/dabe144696aec155c5d23062517f4e5fb3aa5e95))
+* **negotiation-roi:** read a reduction to minutes in minutes, not hours ([#8199](https://github.com/career-ops-hq/career-ops/issues/8199)) ([01b14ac](https://github.com/career-ops-hq/career-ops/commit/01b14ac3b807d196778f20ba820f8978d1507c45))
+* **nix:** give NixOS-aware Chromium advice outside doctor ([#8244](https://github.com/career-ops-hq/career-ops/issues/8244)) ([f477b55](https://github.com/career-ops-hq/career-ops/commit/f477b5595efd0aa98fb96916b9253c0db66079d1))
+* **openai-tailor:** read value flags in both spellings and refuse an empty one ([#8266](https://github.com/career-ops-hq/career-ops/issues/8266)) ([45f71e3](https://github.com/career-ops-hq/career-ops/commit/45f71e368171443850a69e9ab47757e63c971eef))
+* **openrouter:** redact the API key from an error body or error event before printing ([#8205](https://github.com/career-ops-hq/career-ops/issues/8205)) ([5023b51](https://github.com/career-ops-hq/career-ops/commit/5023b5182368557864bf78466fa300b6a3ebcbe8))
+* **plan-ics:** refuse an empty --out ([#8259](https://github.com/career-ops-hq/career-ops/issues/8259)) ([0c258a9](https://github.com/career-ops-hq/career-ops/commit/0c258a9fa3087241cf8c710a174fc1443b8cc2c7))
+* **prescore:** read A$, C$, NZ$ and S$ as their own dollar, not USD ([#8271](https://github.com/career-ops-hq/career-ops/issues/8271)) ([5441c02](https://github.com/career-ops-hq/career-ops/commit/5441c027a2d4824247aba1aea52ced12fbc38ff3))
+* **providers:** wellfound reads the paginated company job list, not the 10-job preview next to it ([#8182](https://github.com/career-ops-hq/career-ops/issues/8182)) ([1688f11](https://github.com/career-ops-hq/career-ops/commit/1688f1158a1b2752846aca5f8beeeac5a3611adb))
+* **reeval-candidates:** refuse an empty --tracker ([#8258](https://github.com/career-ops-hq/career-ops/issues/8258)) ([e04223f](https://github.com/career-ops-hq/career-ops/commit/e04223fb7dbd3f937b9a19eaaa0b2f1018191db1))
+* **remember-cli:** keep CRLF in a CRLF .env ([#8293](https://github.com/career-ops-hq/career-ops/issues/8293)) ([e74d769](https://github.com/career-ops-hq/career-ops/commit/e74d769c0b1582b0a9efa1e99183a0b3dc8b5d40))
+* **salary-text:** read Indian salary notation and the "a year" / "p.a." annual suffixes ([#8277](https://github.com/career-ops-hq/career-ops/issues/8277)) ([da7926a](https://github.com/career-ops-hq/career-ops/commit/da7926a18b3d6b6edbd076962eac3fd54b6ae7ed))
+* **scan-hn:** keep a posting whose Gemini reply has a list or a number ([#8187](https://github.com/career-ops-hq/career-ops/issues/8187)) ([27c82a2](https://github.com/career-ops-hq/career-ops/commit/27c82a28757f9020decb5404ea368c55239faf5a))
+* **scan:** add salary_filter.min_by_currency so a floor applies per currency ([#6200](https://github.com/career-ops-hq/career-ops/issues/6200)) ([ae6481c](https://github.com/career-ops-hq/career-ops/commit/ae6481c310e4290b5aedc4885d4577a043fb97ef))
+* **scan:** stream scan-history and seed Oracle Cloud/CSOD history by board ([#8250](https://github.com/career-ops-hq/career-ops/issues/8250)) ([fe71dc5](https://github.com/career-ops-hq/career-ops/commit/fe71dc5fbf5338b2b33880aca5c917b0ca56f4ca))
+* **security:** judge the IPv4 inside a NAT64 64:ff9b::/96 address ([#8229](https://github.com/career-ops-hq/career-ops/issues/8229)) ([ba41a3d](https://github.com/career-ops-hq/career-ops/commit/ba41a3dd9a547a0e991745947123358afc4c1969))
+* **smartrecruiters:** drop the empty region slot from a posting's location ([#8232](https://github.com/career-ops-hq/career-ops/issues/8232)) ([25a3b89](https://github.com/career-ops-hq/career-ops/commit/25a3b89bdb59d19b9e9e857e0d262f7a4fc7afe1))
+* **solidjobs:** read every page of the offers API, not just the first 500 ([#8222](https://github.com/career-ops-hq/career-ops/issues/8222)) ([b204da9](https://github.com/career-ops-hq/career-ops/commit/b204da9df2750a9dc516629604f38d1a67492d29))
+* **tracker:** keep CRLF on the rows dedup-tracker and sync-pdf-flags rewrite ([#8287](https://github.com/career-ops-hq/career-ops/issues/8287)) ([f96256a](https://github.com/career-ops-hq/career-ops/commit/f96256ad104956ee532e5dd495d543bd27b6d707))
+
 ## [1.41.0](https://github.com/career-ops-hq/career-ops/compare/career-ops-v1.40.0...career-ops-v1.41.0) (2026-12-01)
 
 
