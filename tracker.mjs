@@ -298,7 +298,7 @@ export function openDb(DatabaseSync, path = defaultDbPath()) {
 
 const COMP_COLUMN_TYPES = {
   comp_min: 'REAL', comp_max: 'REAL', comp_currency: 'TEXT', comp_period: 'TEXT',
-  comp_type: 'TEXT', comp_source: 'TEXT', comp_confidence: 'TEXT',
+  comp_type: 'TEXT', comp_source: 'TEXT',
 };
 
 /**
@@ -308,14 +308,14 @@ const COMP_COLUMN_TYPES = {
  */
 export const SALARY_COLUMN_TYPES = {
   salary_min: 'REAL', salary_max: 'REAL', salary_mid: 'REAL', salary_currency: 'TEXT',
-  salary_basis: 'TEXT', salary_confidence: 'REAL',
+  salary_basis: 'TEXT',
   pay_min: 'REAL', pay_max: 'REAL', pay_mid: 'REAL', pay_currency: 'TEXT',
   pay_usd_min: 'REAL', pay_usd_max: 'REAL', pay_usd_mid: 'REAL', pay_fx_source: 'TEXT', pay_fx_date: 'TEXT',
-  period_original: 'TEXT', pay_type: 'TEXT', pay_source: 'TEXT', pay_confidence: 'TEXT', pay_raw: 'TEXT',
+  period_original: 'TEXT', pay_type: 'TEXT', pay_source: 'TEXT', pay_raw: 'TEXT',
   comp_cited: 'TEXT', salary_flags: 'TEXT',
 };
 export const SALARY_COLUMNS = Object.keys(SALARY_COLUMN_TYPES);
-const PAY_KEYS = ['pay_min', 'pay_max', 'pay_mid', 'pay_currency', 'pay_usd_min', 'pay_usd_max', 'pay_usd_mid', 'pay_fx_source', 'pay_fx_date', 'period_original', 'pay_type', 'pay_source', 'pay_confidence', 'pay_raw'];
+const PAY_KEYS = ['pay_min', 'pay_max', 'pay_mid', 'pay_currency', 'pay_usd_min', 'pay_usd_max', 'pay_usd_mid', 'pay_fx_source', 'pay_fx_date', 'period_original', 'pay_type', 'pay_source', 'pay_raw'];
 
 /**
  * Add the pay columns to an index created before they existed. Idempotent:
@@ -358,7 +358,6 @@ export function payForReport(reportCell, { profile, mdPath = resolveTrackerPath(
     salary ? salary.mid : null,
     salary ? salary.currency : null,
     salary ? salary.basis : null,
-    salary ? salary.confidence : null,
     ...PAY_KEYS.map((k) => (pay[k] === '' ? null : pay[k] ?? null)),
     salary ? salary.cited : null,
     salary ? salary.flags.join(',') : null,
