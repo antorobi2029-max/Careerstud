@@ -34,6 +34,8 @@ import { trackerEmptyPresentation, trackerEmptyState, type TrackerEmptyState } f
 import { trackerEmptyMessage } from "@/lib/tracker-empty.mjs";
 import { listEntrySync } from "@/lib/history-back.mjs";
 import { pipelineFindRolesHref } from "@/lib/scan-on-load.mjs";
+import { PipelineHealthLine, type HealthFact } from "@/components/pipeline-health-line";
+import type { InboxScoreState } from "@/lib/pipeline-health-server";
 
 type Tab = (typeof PIPELINE_TABS)[number];
 type SavedView = NonNullable<ReturnType<typeof normalizeView>>;
@@ -58,6 +60,8 @@ export function PipelineView({
   inboxAges = {},
   hiddenRows = NO_HIDDEN_ROWS,
   triage,
+  health = [],
+  scoreStates = {},
 }: {
   applications: Application[];
   inbox: InboxJob[] | null;
@@ -72,6 +76,10 @@ export function PipelineView({
   hiddenRows?: Record<string, string>;
   /** The candidate's own triage config (config/profile.yml) for the inbox's warnings. */
   triage?: TriageProfile;
+  /** Scan, portal and scoring state, already worded. */
+  health?: HealthFact[];
+  /** Scorer state per pending inbox URL. A URL with no entry is not scored yet. */
+  scoreStates?: Record<string, InboxScoreState>;
 }) {
   const hasCv = useMemo(() => new Set(cvRows), [cvRows]);
   const params = useSearchParams();
@@ -837,8 +845,10 @@ export function PipelineView({
         {removalWarning && <span role="alert" className="text-xs text-red-500">{removalWarning}</span>}
       </div>
 
+      <PipelineHealthLine facts={health} className="mt-4" />
+
       {/* tabs */}
-      <div className="mt-6 flex min-w-0 flex-nowrap gap-1 overflow-x-auto overflow-y-hidden border-b border-border">
+      <div className="mt-4 flex min-w-0 flex-nowrap gap-1 overflow-x-auto overflow-y-hidden border-b border-border">
         {PIPELINE_TABS.map((t) => {
           const count =
             t === "INBOX"
@@ -998,7 +1008,7 @@ export function PipelineView({
               {inboxFitError && (
                 <p role="alert" className="mt-2 whitespace-pre-wrap text-xs text-red-500">{inboxFitError}</p>
               )}
-              <InboxTriage inbox={inbox} ages={inboxAges} triage={triage} />
+              <InboxTriage inbox={inbox} ages={inboxAges} triage={triage} scoreStates={scoreStates} />
               {inbox.length === 0 && <InboxEmpty tracked={visibleApplications.length} />}
             </>
           )}
