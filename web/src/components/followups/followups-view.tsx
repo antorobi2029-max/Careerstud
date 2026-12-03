@@ -13,6 +13,7 @@ import { QuietCompanies } from "@/components/followups/quiet-companies";
 import { NextDateDialog } from "@/components/followups/next-date-dialog";
 import { FollowupStatusSelect } from "@/components/followups/followup-status-select";
 import { scoreTone } from "@/lib/format";
+import { useScrollMore } from "@/lib/use-scroll-more";
 import {
   type CadenceEntry,
   type CadenceMetadata,
@@ -24,6 +25,7 @@ import {
   urgencyTone,
 } from "@/lib/followups";
 import { cn } from "@/lib/cn";
+import { PageFrame } from "@/components/page-frame";
 import { FollowupsTableRowsSkeleton } from "@/components/page-loading-skeletons";
 import { startRouteProgress } from "@/components/route-progress";
 import { selectUpcomingFollowups } from "@/lib/core/followup-view.mjs";
@@ -94,6 +96,7 @@ export function FollowupsView() {
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
+  const tableScroll = useScrollMore<HTMLDivElement>();
 
   const [data, setData] = useState<CadenceResponse | null>(null);
   const [expanded, setExpanded] = useState<Set<number>>(new Set());
@@ -216,8 +219,8 @@ export function FollowupsView() {
   );
 
   return (
-    <div className="mx-auto max-w-none px-6 py-8">
-      <div className="flex items-end justify-between gap-4">
+    <PageFrame width="wide">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl tracking-tight text-landing">Follow-ups</h1>
           <p className="mt-1 text-sm text-muted">{subtitle}</p>
@@ -225,7 +228,7 @@ export function FollowupsView() {
             Use <span className="font-medium text-muted">Log</span> after you actually send an email, LinkedIn message, or call. The count and next date update automatically; status changes recalculate urgency, while <span className="font-medium text-muted">Next date</span> lets you pin a custom reminder.
           </p>
         </div>
-        <div className="relative w-56 max-w-[35vw]">
+        <div className="relative w-full sm:w-56">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
           <input
             value={q}
@@ -258,7 +261,7 @@ export function FollowupsView() {
               key={t}
               onClick={() => setParams({ urgency: t === "ALL" ? null : t })}
               className={cn(
-                "-mb-px border-b-2 px-3 py-2 text-xs font-medium transition-colors",
+                "-mb-px border-b-2 px-3 py-2 text-xs font-medium transition-colors pointer-coarse:min-h-[44px]",
                 tab === t ? "border-brand text-foreground" : "border-transparent text-muted hover:text-foreground",
               )}
             >
@@ -286,7 +289,7 @@ export function FollowupsView() {
           <EmptyPanel title="Nothing to chase" body="No active applications need a follow-up. Apply to roles (or update statuses) and the cadence starts tracking them." />
         )
       ) : (
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
+        <div ref={tableScroll.ref} data-scroll-more={tableScroll.more ? "" : undefined} className="mt-4 overflow-x-auto rounded-2xl border border-border max-[1439.98px]:[&[data-scroll-more]]:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]">
           <table className="w-full min-w-[880px] text-sm">
             <thead className="bg-surface/60 text-left text-xs uppercase tracking-wide text-faint">
               <tr>
@@ -312,7 +315,7 @@ export function FollowupsView() {
                     </th>
                   );
                 })}
-                <th className="sticky right-0 z-10 bg-background px-2.5 py-2.5 font-medium shadow-[-10px_0_12px_-10px_rgb(28_25_23/0.25)]">
+                <th className="bg-background px-2.5 py-2.5 font-medium min-[1440px]:sticky min-[1440px]:right-0 min-[1440px]:z-10 min-[1440px]:shadow-[-10px_0_12px_-10px_rgb(28_25_23/0.25)]">
                   Actions
                 </th>
               </tr>
@@ -359,7 +362,7 @@ export function FollowupsView() {
 
       {dialogFor && <LogDialog entry={dialogFor} onClose={() => setDialogFor(null)} onLogged={refetch} />}
       {pinFor && <NextDateDialog entry={pinFor} onClose={() => setPinFor(null)} onChanged={refetch} />}
-    </div>
+    </PageFrame>
   );
 }
 
@@ -477,7 +480,7 @@ function FollowupRow({
         <td className={cn("px-2.5 py-3 tabular-nums", daysHeatClass(e.daysSinceLastFollowup))}>
           {e.daysSinceLastFollowup == null ? <span className="text-faint">—</span> : e.daysSinceLastFollowup}
         </td>
-        <td className="sticky right-0 z-10 whitespace-nowrap bg-background px-2.5 py-3 shadow-[-10px_0_12px_-10px_rgb(28_25_23/0.25)]">
+        <td className="whitespace-nowrap bg-background px-2.5 py-3 min-[1440px]:sticky min-[1440px]:right-0 min-[1440px]:z-10 min-[1440px]:shadow-[-10px_0_12px_-10px_rgb(28_25_23/0.25)]">
           <span className="inline-flex items-center gap-0.5">
             <button
               type="button"
